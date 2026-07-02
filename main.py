@@ -1,6 +1,7 @@
 import argparse
 import math
 import random
+import time
 
 
 def main():
@@ -25,18 +26,13 @@ def main():
     )
 
     args = parser.parse_args()
-    print(
-        "Hello, you chose: ",
-        args.method[0],
-        " with a size of ",
-        args.byteSize[0],
-        "B",
-        sep="",
-    )
 
     byteSize: int = int(args.byteSize[0])
     method: str = args.method[0]
 
+    print(f"Generating a {byteSize * 8}-bit prime number using the {method} method.")
+
+    start = time.process_time_ns()
     val = 0
     if method == "miller-rabin":
         while True:
@@ -44,6 +40,8 @@ def main():
             if is_prime_miller_rabin(val):
                 break
     print(val)
+    duration = math.floor(time.process_time_ns() - start)
+    print(f"Took {math.floor(duration / 1_000_000)} ms")
 
 
 def gcd(a, b):
