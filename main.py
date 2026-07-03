@@ -10,7 +10,7 @@ def main():
         "--method",
         "-m",
         nargs=1,
-        choices=["miller-rabin", "aks", "basic"],
+        choices=["millers-test", "mt", "aks", "basic"],
         required=True,
         dest="method",
         type=str,
@@ -34,10 +34,10 @@ def main():
 
     start = time.process_time_ns()
     val = 0
-    if method == "miller-rabin":
+    if method == "millers-test" or method == "mt":
         while True:
             val = genRandomNumber(byteSize)
-            if is_prime_miller_rabin(val):
+            if is_prime_millers_test(val):
                 break
     print(val)
     duration = math.floor(time.process_time_ns() - start)
@@ -75,36 +75,38 @@ def is_prime_basic(p):
     return True
 
 
-def is_prime_miller_rabin(p):
-    if p < 2:
+def is_prime_millers_test(candidate):
+    if candidate < 2:
         return False
-    if p == 2:
+    if candidate == 2:
         return True
-    if p % 2 == 0:
+    if candidate % 2 == 0:
         return False
 
-    # p - 1 = d * 2^s, with d odd.
-    d = p - 1
-    s = 0
-    while d % 2 == 0:
-        d //= 2
-        s += 1
+    # Write candidate - 1 = odd_part * 2^twos, with odd_part odd.
+    # e.g. candidate=13: 12 = 3 * 2^2, so odd_part=3, twos=2.
+    odd_part = candidate - 1
+    twos = 0
+    while odd_part % 2 == 0:
+        odd_part //= 2
+        twos += 1
 
-    # Bach's theorem: under GRH, testing every witness 2..2*(ln p)^2 is
-    # enough to decide primality deterministically.
-    witness_bound = min(p - 1, max(int(2 * math.log(p) ** 2), 3))
+    # Bach's theorem: under GRH, testing every witness from 2 to 2*(ln n)^2
+    # is enough to decide primality deterministically (no randomness needed).
+    witness_bound = min(candidate - 1, max(int(2 * math.log(candidate) ** 2), 3))
 
-    for a in range(2, witness_bound):
-        x = pow(a, d, p)
-        if x == 1 or x == p - 1:
-            continue  # a is not a witness to compositeness, try the next one
+    for witness in range(2, witness_bound):
+        current = pow(witness, odd_part, candidate)
+        if current == 1 or current == candidate - 1:
+            continue  # witness doesn't show candidate is composite
 
-        for _ in range(s - 1):
-            x = pow(x, 2, p)
-            if x == p - 1:
+        for _ in range(twos - 1):
+            current = pow(current, 2, candidate)
+            if current == candidate - 1:
                 break
         else:
-            return False  # a proved p is composite
+            return False  # witness proved candidate is composite
+
     return True
 
 
