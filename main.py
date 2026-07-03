@@ -93,6 +93,22 @@ def main():
     print(f"Took {math.floor(duration / 1_000_000)} ms {opt}")
 
 
+def gcd(a, b):
+    """Euclid's algorithm. The greatest common divisor of (a, b) is the the GCD of (b, a mod b). Keep shrinking until second value reaches zero.
+
+    I.e. (18,12) -> (12,6) -> (6,0) = answer is 6.
+    Two numbers are coprime if gcd(a,b) = 1. Meaning they share no prime factors.
+    """
+
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+
+def eulers_totient(a, b):
+    return (a - 1) * (b - 1)
+
+
 def genRandomNumber(byteSize: int):
     return (
         int.from_bytes(random.randbytes(byteSize), byteorder="big")
