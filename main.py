@@ -26,7 +26,7 @@ def main():
             "mr",
             "baillie-psw",
             "bpsw",
-            "ballie-psw-others",
+            "ballie-psw-other",
             "bpsw-o",
         ],
         required=True,
@@ -83,7 +83,7 @@ def main():
             val = genRandomNumber(byteSize)
             if is_prime_ballie_psw(val):
                 break
-    if method == "ballie-psw-prod" or method == "bpsw-p":
+    if method == "ballie-psw-other" or method == "bpsw-o":
         while True:
             val = genRandomNumber(byteSize)
             if is_prime_someone_elses(val):
