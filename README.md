@@ -3,7 +3,7 @@
 A CLI for generating large prime numbers, comparing different primality tests: trial division, Miller's test (deterministic, under GRH), Miller-Rabin (probabilistic, configurable rounds), and Baillie-PSW. The pre-requisite to my RSA implementation; all apart of the same learning/research effort as into the mathematics behind modern cryptography.
 
 > [!CAUTION]
-> This code is **not** suitable for production use! This is an educational exercise into primality testing. Use a vetted library (e.g. gmpy2) for anything real.
+> This code is **not** suitable for production use! This is an educational exercise into primality testing. Use a vetted library for production or senitive applications
 
 ## Requirements
 
